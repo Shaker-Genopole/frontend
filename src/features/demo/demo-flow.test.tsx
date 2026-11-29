@@ -64,6 +64,16 @@ async function workspace(
   )
 }
 
+/** Follow a sidebar link and wait for its page: each page mounts its own header. */
+async function navigate(screen: Screen, link: string, heading = link) {
+  await userEvent.click(screen.getByRole('link', { name: link, exact: true }))
+  await expect
+    .element(screen.getByRole('heading', { name: heading, exact: true }), {
+      timeout: 5000,
+    })
+    .toBeVisible()
+}
+
 describe('connected frontend demo', () => {
   beforeEach(() => {
     useDemoStore.getState().reset()
@@ -89,9 +99,7 @@ describe('connected frontend demo', () => {
       )
       .toBeVisible()
     await page.screenshot({ path: '__screenshots__/demo-overview-desktop.png' })
-    await userEvent.click(
-      screen.getByRole('link', { name: 'Proof Lab', exact: true })
-    )
+    await navigate(screen, 'Proof Lab')
     await expect
       .element(
         screen.getByRole('button', { name: 'Generate proof', exact: true })
@@ -130,9 +138,7 @@ describe('connected frontend demo', () => {
     ).toBe('PER-003')
     await page.screenshot({ path: '__screenshots__/demo-proof-settled.png' })
 
-    await userEvent.click(
-      screen.getByRole('link', { name: 'Gateway & telemetry', exact: true })
-    )
+    await navigate(screen, 'Gateway & telemetry')
     await workspace(screen, 'consumer')
     await userEvent.keyboard('{Shift>}D{/Shift}')
     await userEvent.selectOptions(
@@ -147,9 +153,7 @@ describe('connected frontend demo', () => {
       .poll(() => useDemoStore.getState().data.periods[0].status)
       .toBe('blocked')
     const periodId = useDemoStore.getState().data.periods[0].id
-    await userEvent.click(
-      screen.getByRole('link', { name: 'Oracle & evidence', exact: true })
-    )
+    await navigate(screen, 'Oracle & evidence')
     await expect
       .element(screen.getByText('Hospital C is not authorized'))
       .toBeVisible()
@@ -160,9 +164,7 @@ describe('connected frontend demo', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Open review', exact: true })
     )
-    await userEvent.click(
-      screen.getByRole('link', { name: 'Settlements & reviews', exact: true })
-    )
+    await navigate(screen, 'Settlements & reviews')
     await workspace(screen, 'auditor')
     await userEvent.click(
       screen.getByRole('button', { name: 'Exclude without penalty' })
@@ -215,9 +217,7 @@ describe('connected frontend demo', () => {
     await expect
       .poll(() => useDemoStore.getState().data.agreements[0].title)
       .toBe('Negotiated ICU delivery')
-    await userEvent.click(
-      screen.getByRole('link', { name: 'SLA agreements', exact: true })
-    )
+    await navigate(screen, 'SLA agreements')
     await expect
       .element(
         screen.getByText('Negotiated ICU delivery', { exact: true }).first()
