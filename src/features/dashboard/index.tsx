@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   XCircle,
 } from 'lucide-react'
+import { LIVE_API } from '@/lib/api'
 import { useProofLedger, useSummary } from '@/lib/live-data'
 import { Button } from '@/components/ui/button'
 import {
@@ -31,10 +32,15 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageShell } from '@/components/page-shell'
 import { StatusBadge } from '@/components/status-badge'
+import { DemoOverview } from '@/features/demo/overview'
 import { Analytics } from './components/analytics'
 import { ComplianceChart, LatencyChart } from './components/sla-charts'
 
 export function Dashboard() {
+  return LIVE_API ? <LiveDashboard /> : <DemoOverview />
+}
+
+function LiveDashboard() {
   const { summary, source } = useSummary()
   const { proofs } = useProofLedger()
   const stats = [

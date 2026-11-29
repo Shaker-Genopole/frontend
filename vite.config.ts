@@ -17,9 +17,28 @@ export default defineConfig({
     tailwindcss(),
   ],
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
+  },
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom/client',
+      'react/jsx-runtime',
+      'react-top-loading-bar',
+      'recharts',
+      'zustand/middleware',
+      '@tanstack/react-query-devtools',
+      '@tanstack/react-router-devtools',
+      '@radix-ui/react-avatar',
+      '@radix-ui/react-collapsible',
+      '@radix-ui/react-dropdown-menu',
+      '@radix-ui/react-tabs',
+      '@radix-ui/react-slider',
+      '@radix-ui/react-switch',
+    ],
   },
   server: {
     // Same-origin API in development, mirroring the nginx proxy of the image.

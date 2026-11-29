@@ -1,5 +1,6 @@
 import { edgeEvents, edgeNodes } from '@/data/dataset'
 import { Bot, Brain, Cloud, Cpu, Server, Siren } from 'lucide-react'
+import { LIVE_API } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -11,6 +12,7 @@ import {
 } from '@/components/ui/card'
 import { PageShell } from '@/components/page-shell'
 import { StatusBadge } from '@/components/status-badge'
+import { DemoInfrastructure } from '@/features/demo/operations'
 
 function Meter({
   label,
@@ -67,6 +69,10 @@ const layers = [
 ]
 
 export function Infrastructure() {
+  return LIVE_API ? <LiveInfrastructure /> : <DemoInfrastructure />
+}
+
+function LiveInfrastructure() {
   return (
     <PageShell
       title='Edge–Cloud Infrastructure'

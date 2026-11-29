@@ -2,6 +2,7 @@ import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
 import { shortHash } from '@/data/random'
 import { type ZkProof } from '@/data/types'
+import { LIVE_API } from '@/lib/api'
 import { useProofLedger, useSummary } from '@/lib/live-data'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -9,6 +10,7 @@ import { DataTableColumnHeader } from '@/components/data-table'
 import { DataTable } from '@/components/data-table/data-table'
 import { PageShell } from '@/components/page-shell'
 import { StatusBadge } from '@/components/status-badge'
+import { DemoProofLedger } from '@/features/demo/proofs'
 
 const columns: ColumnDef<ZkProof>[] = [
   {
@@ -112,6 +114,10 @@ const columns: ColumnDef<ZkProof>[] = [
 ]
 
 export function ZkProofs() {
+  return LIVE_API ? <LiveZkProofs /> : <DemoProofLedger />
+}
+
+function LiveZkProofs() {
   const { summary } = useSummary()
   const { proofs } = useProofLedger()
   const stats = [

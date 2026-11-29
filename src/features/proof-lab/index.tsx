@@ -9,6 +9,7 @@ import {
   RotateCcw,
   XCircle,
 } from 'lucide-react'
+import { LIVE_API } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import {
   type ProofStage,
@@ -38,6 +39,7 @@ import {
 } from '@/components/ui/select'
 import { Slider } from '@/components/ui/slider'
 import { PageShell } from '@/components/page-shell'
+import { DemoProofLab } from '@/features/demo/proofs'
 
 const stages: { id: ProofStage; label: string; party: string }[] = [
   { id: 'commit', label: 'Commit private witness', party: 'Edge node' },
@@ -62,6 +64,10 @@ function sampleLatencies(n: number, meanS: number) {
 }
 
 export function ProofLab() {
+  return LIVE_API ? <LiveProofLab /> : <DemoProofLab />
+}
+
+function LiveProofLab() {
   const [contractId, setContractId] = useState(
     latencyContracts[0]?.id ?? 'SLA-1001'
   )

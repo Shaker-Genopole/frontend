@@ -3,11 +3,13 @@ import { contracts, meetsThreshold, metricLabels } from '@/data/dataset'
 import { shortHash } from '@/data/random'
 import { type SlaContract } from '@/data/types'
 import { FileCheck2, Scale, ShieldAlert, Wallet } from 'lucide-react'
+import { LIVE_API } from '@/lib/api'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { DataTable } from '@/components/data-table/data-table'
 import { PageShell } from '@/components/page-shell'
 import { StatusBadge } from '@/components/status-badge'
+import { DemoAgreements } from '@/features/demo/agreements'
 
 const columns: ColumnDef<SlaContract>[] = [
   {
@@ -107,6 +109,10 @@ const columns: ColumnDef<SlaContract>[] = [
 ]
 
 export function SlaContracts() {
+  return LIVE_API ? <LiveSlaContracts /> : <DemoAgreements />
+}
+
+function LiveSlaContracts() {
   const active = contracts.filter(
     (c) => c.status === 'compliant' || c.status === 'breached'
   )

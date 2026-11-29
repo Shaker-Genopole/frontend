@@ -21,6 +21,8 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
+import { useDemoStore } from '@/features/demo/store'
+import { WORKSPACES, workspaceFor } from '@/features/demo/workspaces'
 
 const formSchema = z.object({
   email: z.email({
@@ -79,11 +81,14 @@ export function UserAuthForm({
       success: () => {
         setIsLoading(false)
 
-        // Mock successful authentication with expiry computed at success time
+        // Offline session with expiry computed at success time
+        const role = workspaceFor(data.email)
+        useDemoStore.getState().dispatch({ type: 'role', role })
         const mockUser = {
           accountNo: 'ACC001',
           email: data.email,
-          role: ['user'],
+          role: [role],
+          organisation: WORKSPACES[role].name,
           exp: Date.now() + 24 * 60 * 60 * 1000, // 24 hours from now
         }
 
@@ -144,32 +149,61 @@ export function UserAuthForm({
           {isLoading ? <Loader2 className='animate-spin' /> : <LogIn />}
           Sign in
         </Button>
-        <div className='rounded-md border border-dashed p-3 text-sm'>
-          <p className='font-medium'>Demo operators</p>
-          <p className='text-muted-foreground'>
-            {DEMO_ACCOUNTS.map((a) => a.email).join(' or ')}, password{' '}
-            <span className='font-mono'>{DEMO_PASSWORD}</span>
-          </p>
-          <div className='mt-2 grid grid-cols-2 gap-2'>
-            {DEMO_ACCOUNTS.map((a) => (
+        {!LIVE_API && (
+          <div className='grid gap-2 border-t pt-4'>
+            <p className='text-xs text-muted-foreground'>
+              Choose an organisation
+            </p>
+            {Object.values(WORKSPACES).map((w) => (
               <Button
-                key={a.email}
+                key={w.email}
                 type='button'
                 variant='outline'
-                size='sm'
+                className='justify-start'
                 disabled={isLoading}
                 onClick={() => {
-                  form.setValue('email', a.email, { shouldValidate: true })
+                  form.setValue('email', w.email, { shouldValidate: true })
                   form.setValue('password', DEMO_PASSWORD, {
                     shouldValidate: true,
                   })
                 }}
               >
-                {a.label} demo
+                {w.name}
+                <span className='ms-auto text-xs font-normal text-muted-foreground'>
+                  {w.label}
+                </span>
               </Button>
             ))}
           </div>
-        </div>
+        )}
+        {LIVE_API && (
+          <div className='rounded-md border border-dashed p-3 text-sm'>
+            <p className='font-medium'>Demo operators</p>
+            <p className='text-muted-foreground'>
+              {DEMO_ACCOUNTS.map((a) => a.email).join(' or ')}, password{' '}
+              <span className='font-mono'>{DEMO_PASSWORD}</span>
+            </p>
+            <div className='mt-2 grid grid-cols-2 gap-2'>
+              {DEMO_ACCOUNTS.map((a) => (
+                <Button
+                  key={a.email}
+                  type='button'
+                  variant='outline'
+                  size='sm'
+                  disabled={isLoading}
+                  onClick={() => {
+                    form.setValue('email', a.email, { shouldValidate: true })
+                    form.setValue('password', DEMO_PASSWORD, {
+                      shouldValidate: true,
+                    })
+                  }}
+                >
+                  {a.label} demo
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
       </form>
     </Form>
   )

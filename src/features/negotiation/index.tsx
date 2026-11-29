@@ -4,6 +4,7 @@ import { shortHash } from '@/data/random'
 import { type ProviderOffer } from '@/data/types'
 import { CheckCircle2, EyeOff, Handshake, Loader2, XCircle } from 'lucide-react'
 import { toast } from 'sonner'
+import { LIVE_API } from '@/lib/api'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -18,6 +19,7 @@ import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { PageShell } from '@/components/page-shell'
+import { DemoNegotiation } from '@/features/demo/negotiation'
 
 type Constraints = {
   minStorageTb: number
@@ -55,6 +57,10 @@ function prove(offer: ProviderOffer, c: Constraints): Check[] {
 }
 
 export function Negotiation() {
+  return LIVE_API ? <LiveNegotiation /> : <DemoNegotiation />
+}
+
+function LiveNegotiation() {
   const [c, setC] = useState<Constraints>({
     minStorageTb: 10,
     maxLatencyMs: 150,

@@ -1,258 +1,94 @@
 import {
-  Construction,
-  LayoutDashboard,
-  Monitor,
-  Bug,
-  ListTodo,
-  FileX,
-  HelpCircle,
-  Lock,
-  Bell,
-  Package,
-  Palette,
-  ServerOff,
-  Settings,
-  Wrench,
-  UserCog,
-  UserX,
-  Users,
-  MessagesSquare,
-  ShieldCheck,
-  AudioWaveform,
-  GalleryVerticalEnd,
+  Activity,
+  BookOpen,
   FileCheck2,
-  ShieldHalf,
+  FileLock2,
   FlaskConical,
   Handshake,
   HeartPulse,
+  History,
+  LayoutDashboard,
   Network,
+  Router,
+  Scale,
+  Settings,
+  ShieldHalf,
   Wallet,
 } from 'lucide-react'
-import { ClerkLogo } from '@/assets/clerk-logo'
 import { Logo } from '@/assets/logo'
+import { LIVE_API } from '@/lib/api'
 import { type SidebarData } from '../types'
 
 export const sidebarData: SidebarData = {
   user: {
-    name: 'Demo Operator',
-    email: 'operator@zk-sla.demo',
-    avatar: '/avatars/shadcn.jpg',
+    name: 'Hospital A operator',
+    email: 'ops@hospital-a.internal',
+    avatar: '',
   },
   teams: [
-    {
-      name: 'ZK-SLA Console',
-      logo: Logo,
-      plan: 'Sui testnet, Groth16',
-    },
-    {
-      name: 'Hospital Pilot',
-      logo: GalleryVerticalEnd,
-      plan: 'Edge-cloud deployment',
-    },
-    {
-      name: 'Research Sandbox',
-      logo: AudioWaveform,
-      plan: 'Sui Devnet',
-    },
+    { name: 'ZK-SLA Console', logo: Logo, plan: 'Healthcare verification' },
   ],
   navGroups: [
     {
-      title: 'SLA Verification',
+      title: 'Workspace',
       items: [
-        {
-          title: 'Overview',
-          url: '/',
-          icon: LayoutDashboard,
-        },
-        {
-          title: 'SLA Contracts',
-          url: '/sla-contracts',
-          icon: FileCheck2,
-        },
+        { title: 'Overview', url: '/', icon: LayoutDashboard },
+        ...(!LIVE_API
+          ? [
+              { title: 'Deployments', url: '/deployments', icon: Router },
+              { title: 'Gateway & telemetry', url: '/gateway', icon: Activity },
+              { title: 'Oracle & evidence', url: '/oracle', icon: FileLock2 },
+            ]
+          : []),
+      ],
+    },
+    {
+      title: 'Verification',
+      items: [
+        { title: 'SLA agreements', url: '/sla-contracts', icon: FileCheck2 },
+        { title: 'Proof Lab', url: '/proof-lab', icon: FlaskConical },
+        { title: 'Proof ledger', url: '/zk-proofs', icon: ShieldHalf },
+        { title: 'Resource negotiation', url: '/negotiation', icon: Handshake },
+        ...(!LIVE_API
+          ? [
+              {
+                title: 'Settlements & reviews',
+                url: '/settlements',
+                icon: Scale,
+              },
+            ]
+          : []),
         {
           title: 'Wallet',
           url: '/wallet',
           icon: Wallet,
         },
-        {
-          title: 'ZK Proof Ledger',
-          url: '/zk-proofs',
-          icon: ShieldHalf,
-        },
-        {
-          title: 'Proof Lab',
-          url: '/proof-lab',
-          badge: 'S1',
-          icon: FlaskConical,
-        },
-        {
-          title: 'Resource Negotiation',
-          url: '/negotiation',
-          badge: 'S2',
-          icon: Handshake,
-        },
       ],
     },
     {
-      title: 'Edge-Cloud AIoT',
+      title: 'Operations',
       items: [
-        {
-          title: 'IoT Devices',
-          url: '/devices',
-          icon: HeartPulse,
-        },
-        {
-          title: 'Infrastructure',
-          url: '/infrastructure',
-          icon: Network,
-        },
+        { title: 'Devices', url: '/devices', icon: HeartPulse },
+        { title: 'Infrastructure', url: '/infrastructure', icon: Network },
+        ...(!LIVE_API
+          ? [{ title: 'Audit trail', url: '/audit-log', icon: History }]
+          : []),
       ],
     },
     {
-      title: 'General',
-      items: [
-        {
-          title: 'Tasks',
-          url: '/tasks',
-          icon: ListTodo,
-        },
-        {
-          title: 'Apps',
-          url: '/apps',
-          icon: Package,
-        },
-        {
-          title: 'Chats',
-          url: '/chats',
-          badge: '3',
-          icon: MessagesSquare,
-        },
-        {
-          title: 'Users',
-          url: '/users',
-          icon: Users,
-        },
-        {
-          title: 'Secured by Clerk',
-          icon: ClerkLogo,
-          items: [
-            {
-              title: 'Sign In',
-              url: '/clerk/sign-in',
-            },
-            {
-              title: 'Sign Up',
-              url: '/clerk/sign-up',
-            },
-            {
-              title: 'User Management',
-              url: '/clerk/user-management',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: 'Pages',
-      items: [
-        {
-          title: 'Auth',
-          icon: ShieldCheck,
-          items: [
-            {
-              title: 'Sign In',
-              url: '/sign-in',
-            },
-            {
-              title: 'Sign In (2 Col)',
-              url: '/sign-in-2',
-            },
-            {
-              title: 'Sign Up',
-              url: '/sign-up',
-            },
-            {
-              title: 'Forgot Password',
-              url: '/forgot-password',
-            },
-            {
-              title: 'OTP',
-              url: '/otp',
-            },
-          ],
-        },
-        {
-          title: 'Errors',
-          icon: Bug,
-          items: [
-            {
-              title: 'Unauthorized',
-              url: '/errors/unauthorized',
-              icon: Lock,
-            },
-            {
-              title: 'Forbidden',
-              url: '/errors/forbidden',
-              icon: UserX,
-            },
-            {
-              title: 'Not Found',
-              url: '/errors/not-found',
-              icon: FileX,
-            },
-            {
-              title: 'Internal Server Error',
-              url: '/errors/internal-server-error',
-              icon: ServerOff,
-            },
-            {
-              title: 'Maintenance Error',
-              url: '/errors/maintenance-error',
-              icon: Construction,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: 'Other',
+      title: 'Resources',
       items: [
         {
           title: 'Settings',
           icon: Settings,
           items: [
-            {
-              title: 'Profile',
-              url: '/settings',
-              icon: UserCog,
-            },
-            {
-              title: 'Account',
-              url: '/settings/account',
-              icon: Wrench,
-            },
-            {
-              title: 'Appearance',
-              url: '/settings/appearance',
-              icon: Palette,
-            },
-            {
-              title: 'Notifications',
-              url: '/settings/notifications',
-              icon: Bell,
-            },
-            {
-              title: 'Display',
-              url: '/settings/display',
-              icon: Monitor,
-            },
+            { title: 'Appearance', url: '/settings/appearance' },
+            { title: 'Account', url: '/settings/account' },
           ],
         },
-        {
-          title: 'Help Center',
-          url: '/help-center',
-          icon: HelpCircle,
-        },
+        ...(!LIVE_API
+          ? [{ title: 'Help center', url: '/help-center', icon: BookOpen }]
+          : []),
       ],
     },
   ],

@@ -1,4 +1,4 @@
-import { FlaskConical, Radio } from 'lucide-react'
+import { Radio } from 'lucide-react'
 import { LIVE_API } from '@/lib/api'
 import { SUI_NETWORK } from '@/lib/sui'
 import { Badge } from '@/components/ui/badge'
@@ -8,6 +8,7 @@ import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
+import { DemoControls } from '@/features/demo/controls'
 
 type PageShellProps = {
   title: string
@@ -26,20 +27,22 @@ export function PageShell({
   return (
     <>
       <Header fixed>
-        <Search className='me-auto' />
-        <Badge variant='outline' className='hidden gap-1 sm:inline-flex'>
-          {LIVE_API ? (
+        <Search className='me-auto hidden sm:inline-flex' />
+        {LIVE_API ? (
+          <Badge variant='outline' className='hidden gap-1 sm:inline-flex'>
             <Radio className='size-3' />
-          ) : (
-            <FlaskConical className='size-3' />
-          )}
-          {LIVE_API
-            ? `Live data, Sui ${SUI_NETWORK}`
-            : `Synthetic data, Sui ${SUI_NETWORK} profile`}
-        </Badge>
+            {`Live data, Sui ${SUI_NETWORK}`}
+          </Badge>
+        ) : (
+          <DemoControls />
+        )}
         <ThemeSwitch />
-        <ConfigDrawer />
-        <ProfileDropdown />
+        <div className='hidden lg:block'>
+          <ConfigDrawer />
+        </div>
+        <div className='hidden sm:block'>
+          <ProfileDropdown />
+        </div>
       </Header>
       <Main className='flex flex-1 flex-col gap-4 sm:gap-6'>
         <div className='flex flex-wrap items-end justify-between gap-2'>

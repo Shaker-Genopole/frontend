@@ -1,0 +1,549 @@
+/* Layout: one long strip chart. A hero that crosses the privacy line, then
+   seven recorded walkthroughs in agreement order, each a stage plus its steps. */
+.lp {
+  --ink: #10263b;
+  --ink-2: #4b6176;
+  --line: #d5dfe8;
+  --ground: #f5f8fa;
+  --sheet: #ffffff;
+  --blue: #1276b3;
+  --consumer: #1276b3;
+  --provider: #0b7d73;
+  --auditor: #7a4fa3;
+  --gutter: max(20px, calc((100vw - 1360px) / 2));
+  background: var(--ground);
+  color: var(--ink);
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+html:has(.lp) {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+.lp :is(h1, h2) {
+  font-family: Manrope, Inter, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.lp :is(a, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.lp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--gutter);
+}
+.lp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.lp-top nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+}
+.lp-top nav a:not(.lp-btn):hover {
+  color: var(--blue);
+}
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 160ms;
+}
+.lp-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.lp-btn:hover {
+  background: #e6eef4;
+}
+.lp-btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+.lp-btn-dark:hover {
+  background: #1c3c5a;
+}
+.lp-btn-light {
+  background: #fff;
+  border-color: #fff;
+  color: #10263b;
+}
+
+.lp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 32px 72px;
+  align-items: end;
+  padding: 56px var(--gutter) 52px;
+}
+.lp-hero h1 {
+  font-size: clamp(38px, 5.6vw, 78px);
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+}
+.lp-hero-side p {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+.lp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.lp-strip {
+  background: linear-gradient(90deg, #fffaf8 56%, #eaf2f8 56%);
+  border-block: 1px solid var(--line);
+}
+.lp-strip canvas {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 20vw, 270px);
+}
+.lp-strip figcaption {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--sheet);
+  border-top: 1px solid var(--line);
+}
+.lp-strip figcaption span {
+  padding: 10px 16px 11px var(--gutter);
+}
+.lp-strip figcaption span + span {
+  padding-left: 18px;
+  color: var(--blue);
+}
+
+.lp-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 32px 64px;
+  align-items: end;
+  padding: 64px var(--gutter) 72px;
+}
+.lp-terms h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  max-width: 16ch;
+}
+.lp-terms dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lp-terms dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.lp-terms dt {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.lp-terms dd {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.lp-terms small {
+  font-size: 0.48em;
+  letter-spacing: 0;
+}
+
+.lp-index {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgb(255 255 255 / 0.94);
+  border-block: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  scroll-margin-top: 0;
+}
+.lp-index nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 calc(var(--gutter) - 14px);
+  scrollbar-width: none;
+}
+.lp-index a {
+  position: relative;
+  padding: 16px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.lp-index a:hover {
+  color: var(--ink);
+}
+.lp-index a.is-on {
+  color: var(--ink);
+}
+.lp-index a.is-on::after {
+  content: '';
+  position: absolute;
+  inset: auto 14px -1px;
+  height: 2px;
+  background: var(--blue);
+}
+
+.lp-case,
+.lp-vis {
+  padding: 44px var(--gutter) 64px;
+  scroll-margin-top: 48px;
+}
+.lp-case + .lp-case {
+  border-top: 1px solid var(--line);
+}
+.lp-case-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px 64px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+.lp-case-head h2 {
+  font-size: clamp(26px, 2.7vw, 38px);
+  line-height: 1.12;
+  max-width: 25ch;
+}
+.lp-case-head p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 58ch;
+}
+
+.lp-player {
+  display: grid;
+  /* The whole stage and its heading fit one screen. */
+  grid-template-columns: minmax(0, calc((100svh - 300px) * 1.6)) minmax(
+      260px,
+      1fr
+    );
+  gap: 40px;
+  align-items: start;
+}
+.lp-actors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lp-actor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #7f92a3;
+  transition: color 240ms;
+}
+.lp-actor::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+.lp-actor.is-on::before {
+  background: currentColor;
+}
+.lp-actor.is-on[data-actor='consumer'] {
+  color: var(--consumer);
+}
+.lp-actor.is-on[data-actor='provider'] {
+  color: var(--provider);
+}
+.lp-actor.is-on[data-actor='auditor'] {
+  color: var(--auditor);
+}
+.lp-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid #c4d2de;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px -34px rgb(16 38 59 / 0.45);
+}
+.lp-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 0 0;
+  transition: transform 850ms cubic-bezier(0.5, 0.05, 0.15, 1);
+  cursor: pointer;
+}
+.lp-stage:fullscreen {
+  border: 0;
+  border-radius: 0;
+}
+.lp-stage:fullscreen video {
+  object-fit: contain;
+}
+.lp-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lp-controls > button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: var(--ink-2);
+}
+.lp-controls > button:hover {
+  background: #e6eef4;
+  color: var(--ink);
+}
+.lp-controls > button.is-on {
+  color: var(--blue);
+}
+.lp-controls svg {
+  width: 18px;
+  height: 18px;
+}
+.lp-bar {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+.lp-bar button {
+  flex-basis: 0;
+  min-width: 0;
+  padding: 14px 0;
+}
+.lp-bar button::before {
+  content: none;
+}
+.lp-bar button i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform-origin: 0 50%;
+}
+.lp-bar button {
+  background: linear-gradient(#cfdbe5, #cfdbe5) center / 100% 4px no-repeat;
+}
+
+.lp-steps {
+  display: flex;
+  flex-direction: column;
+  padding-top: 32px;
+}
+.lp-steps li + li {
+  border-top: 1px solid var(--line);
+}
+.lp-steps button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  padding: 16px 0;
+  text-align: start;
+  color: var(--ink-2);
+}
+.lp-steps b {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lp-steps strong {
+  display: block;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.lp-steps span span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lp-steps button:hover strong,
+.lp-steps .is-on strong,
+.lp-steps .is-on b {
+  color: var(--ink);
+}
+.lp-steps .is-on b {
+  color: var(--blue);
+}
+.lp-steps li:not(.is-on) button {
+  opacity: 0.82;
+}
+
+.lp-vis {
+  padding-block: 76px 72px;
+  background: var(--sheet);
+  border-top: 1px solid var(--line);
+}
+.lp-table {
+  position: relative;
+  overflow-x: auto;
+}
+.lp-table table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.lp-table th {
+  padding: 15px 12px 15px 0;
+  text-align: start;
+  font-weight: 500;
+}
+.lp-table thead th:not(:first-child) {
+  font-weight: 600;
+  width: 17%;
+}
+.lp-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+.lp-table td {
+  color: #9babb8;
+}
+.lp-table td.is-on {
+  color: var(--provider);
+}
+.lp-table td svg {
+  width: 19px;
+  height: 19px;
+}
+.lp-measured {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 56px;
+  align-items: end;
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--ink);
+}
+.lp-measured dt {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.lp-measured dd {
+  font-family: Manrope, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lp-measured p {
+  flex: 1 1 280px;
+  max-width: 46ch;
+  margin-left: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.lp-foot {
+  background: #10263b;
+  color: #fff;
+  padding: 72px var(--gutter) 28px;
+}
+.lp-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.lp-foot h2 {
+  font-size: clamp(28px, 3.2vw, 44px);
+}
+.lp-foot > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 64px;
+  font-size: 13px;
+  color: #b7c8d6;
+}
+
+@media (max-width: 1080px) {
+  .lp-player {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .lp-steps {
+    padding-top: 0;
+  }
+}
+@media (max-width: 820px) {
+  .lp-hero,
+  .lp-terms,
+  .lp-case-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-hero {
+    padding-block: 28px 36px;
+  }
+  .lp-top nav a:not(.lp-btn) {
+    display: none;
+  }
+  .lp-case,
+  .lp-vis {
+    padding-block: 52px 56px;
+  }
+  .lp-terms dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .lp-terms dl div {
+    padding-left: 16px;
+  }
+  .lp-steps button {
+    padding: 12px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lp) {
+    scroll-behavior: auto;
+  }
+  .lp-stage video {
+    transition: none;
+  }
+}

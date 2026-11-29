@@ -3,6 +3,7 @@ import { devices } from '@/data/dataset'
 import { shortHash } from '@/data/random'
 import { type IoTDevice } from '@/data/types'
 import { BatteryLow, EyeOff } from 'lucide-react'
+import { LIVE_API } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -10,6 +11,7 @@ import { DataTableColumnHeader } from '@/components/data-table'
 import { DataTable } from '@/components/data-table/data-table'
 import { PageShell } from '@/components/page-shell'
 import { StatusBadge } from '@/components/status-badge'
+import { DemoDevices } from '@/features/demo/operations'
 
 const kindLabel: Record<IoTDevice['kind'], string> = {
   ecg: 'ECG',
@@ -127,6 +129,10 @@ const columns: ColumnDef<IoTDevice>[] = [
 ]
 
 export function Devices() {
+  return LIVE_API ? <LiveDevices /> : <DemoDevices />
+}
+
+function LiveDevices() {
   const nodes = Array.from(new Set(devices.map((d) => d.edgeNode))).sort()
   return (
     <PageShell

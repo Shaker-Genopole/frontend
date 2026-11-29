@@ -67,23 +67,47 @@ flowchart TB
 
 ## Modules
 
-| Route                         | Module                                           |
-| ----------------------------- | ------------------------------------------------ |
-| `/`                           | SLA overview and evaluation KPIs                 |
-| `/sla-contracts`              | SLA contracts (Sui objects, escrow, penalties)   |
-| `/zk-proofs`                  | Groth16 proof ledger                             |
-| `/proof-lab`                  | Interactive proof pipeline (Scenario 1)          |
-| `/negotiation`                | Constraint-based provider selection (Scenario 2) |
-| `/devices`, `/infrastructure` | IoT devices and edge–cloud resources             |
+| Route                         | Module                                                       |
+| ----------------------------- | ------------------------------------------------------------ |
+| `/landing`                    | Public landing page with a recorded walkthrough per use case |
+| `/`                           | Connected verification overview                              |
+| `/deployments`                | Deployment registration and joint handover                   |
+| `/gateway`                    | Measurement window, gateway controls and receipts            |
+| `/oracle`                     | Evidence validation, sealing and witness preview             |
+| `/sla-contracts`              | Agreement proposal, acceptance, escrow and closure           |
+| `/zk-proofs`, `/proof-lab`    | Proof artifact ledger and interactive pipeline               |
+| `/settlements`                | Reward, penalty, proof grace and joint reviews               |
+| `/negotiation`                | Resource request, qualification, selection and SLA proposal  |
+| `/wallet`                     | Balances and custody / live wallet mode                      |
+| `/devices`, `/infrastructure` | Enrolled source inventory and service map                    |
+| `/audit-log`, `/help-center`  | Shared activity history and help center                      |
 
-The template's original modules (tasks, users, apps, chats, Clerk authentication and settings) are retained.
+The template's original modules are retained in source. The primary navigation focuses on the healthcare verification demo; live API mode keeps the existing live features.
+
+## Landing page clips
+
+Each use case on `/landing` plays a recording of the real console. Captions, the acting party and the camera follow the timings in `src/features/landing/clips.json`. After a UI change, record them again (needs `ffmpeg` and Chrome):
+
+```bash
+VITE_LIVE_API=false pnpm build
+pnpm exec vite preview --host 127.0.0.1 --port 45173 --strictPort
+BROWSER_CHANNEL=chrome pnpm record:demos          # or: pnpm record:demos comply breach
+```
 
 ## Data sources
 
 The console has two modes:
 
-- **Synthetic (default).** All data is generated from a fixed seed in [src/data/dataset.ts](src/data/dataset.ts). The proof lab in [src/lib/zk/simulator.ts](src/lib/zk/simulator.ts) is a simulation: its commitments are real SHA-256 digests, but its proofs and timings are illustrative.
+- **Offline console (default, `VITE_LIVE_API=false`).** [src/features/demo/model.ts](src/features/demo/model.ts) defines the shared lifecycle transitions and seed records; the store persists them in browser localStorage. The interface carries no simulation labels, but **nothing here is cryptographic**: digests, signatures, Groth16 artifacts, timings, wallets and Sui transactions are placeholders with realistic formats, and no network is contacted. Exported JSON carries `environment: "sandbox"`. The header switches between the Hospital A, MedEdge Cloud and auditor workspaces. `Shift + D` opens the presenter controls (condition of the next period, close a proof window, reset). Wallet autoconnection and the hosted wallet initializer are disabled.
 - **Live (`VITE_LIVE_API=true`).** Sign-in, the dashboard KPIs and the proof ledger come from the api-gateway of [services](https://github.com/Shaker-Genopole/services). That means real Groth16 BLS12-381 proofs, telemetry latency and gas. Pages that have no backend endpoint yet keep the synthetic data.
+
+### Demo walkthrough
+
+Sign in with **Hospital demo** (`ops@hospital.demo`, `demo-password-123`). The initial ICU agreement has a sealed compliant period ready to prove. Switch the header to **Provider**, open **Proof Lab**, generate, verify and submit the demo proof. The same period and payout appear in the overview, ledger, settlements and audit trail.
+
+For a new deployment: Provider registers and confirms installation → Consumer approves handover and proposes an SLA → Provider accepts → Consumer emits a scenario in Gateway and seals its evidence in Oracle → Provider proves and submits. Wrong-source/tamper data is blocked; gateway outages require review; valid sealed periods can be claimed only after explicitly advancing the demo grace clock. An Auditor can resume valid evidence or exclude a period without penalty. Resource negotiation creates an SLA proposal after a qualified offer is selected.
+
+The preview roles and localStorage do not enforce real security or provide a tamper-proof log. IoT collection and AI-agent orchestration are represented by mock sources. Backend source attestation and the redesigned evidence-bound circuit are planned work, not implemented by the UI.
 
 ## Getting started
 
@@ -95,6 +119,8 @@ pnpm dev      # http://localhost:5173
 pnpm build    # production bundle in dist/
 pnpm test     # Vitest (browser mode)
 ```
+
+`BROWSER_CHANNEL=chrome pnpm test` uses an installed Chrome instead of downloading Chromium. Tests include demo lifecycle invariants and browser integration flows. Browser integration screenshots are saved under `src/features/demo/__screenshots__/` (git-ignored).
 
 `VITE_CLERK_PUBLISHABLE_KEY` is optional and only enables the `/clerk/*` pages.
 

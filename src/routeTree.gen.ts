@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LandingRouteImport } from './routes/landing'
 import { Route as ClerkRouteRouteImport } from './routes/clerk/route'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
@@ -30,13 +31,18 @@ import { Route as AuthenticatedWalletIndexRouteImport } from './routes/_authenti
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users/index'
 import { Route as AuthenticatedTasksIndexRouteImport } from './routes/_authenticated/tasks/index'
 import { Route as AuthenticatedSlaContractsIndexRouteImport } from './routes/_authenticated/sla-contracts/index'
+import { Route as AuthenticatedSettlementsIndexRouteImport } from './routes/_authenticated/settlements/index'
 import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
 import { Route as AuthenticatedProofLabIndexRouteImport } from './routes/_authenticated/proof-lab/index'
+import { Route as AuthenticatedOracleIndexRouteImport } from './routes/_authenticated/oracle/index'
 import { Route as AuthenticatedNegotiationIndexRouteImport } from './routes/_authenticated/negotiation/index'
 import { Route as AuthenticatedInfrastructureIndexRouteImport } from './routes/_authenticated/infrastructure/index'
 import { Route as AuthenticatedHelpCenterIndexRouteImport } from './routes/_authenticated/help-center/index'
+import { Route as AuthenticatedGatewayIndexRouteImport } from './routes/_authenticated/gateway/index'
 import { Route as AuthenticatedDevicesIndexRouteImport } from './routes/_authenticated/devices/index'
+import { Route as AuthenticatedDeploymentsIndexRouteImport } from './routes/_authenticated/deployments/index'
 import { Route as AuthenticatedChatsIndexRouteImport } from './routes/_authenticated/chats/index'
+import { Route as AuthenticatedAuditLogIndexRouteImport } from './routes/_authenticated/audit-log/index'
 import { Route as AuthenticatedAppsIndexRouteImport } from './routes/_authenticated/apps/index'
 import { Route as ClerkAuthenticatedUserManagementRouteImport } from './routes/clerk/_authenticated/user-management'
 import { Route as ClerkauthSignUpRouteImport } from './routes/clerk/(auth)/sign-up'
@@ -47,6 +53,11 @@ import { Route as AuthenticatedSettingsAppearanceRouteImport } from './routes/_a
 import { Route as AuthenticatedSettingsAccountRouteImport } from './routes/_authenticated/settings/account'
 import { Route as AuthenticatedErrorsErrorRouteImport } from './routes/_authenticated/errors/$error'
 
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClerkRouteRoute = ClerkRouteRouteImport.update({
   id: '/clerk',
   path: '/clerk',
@@ -153,6 +164,12 @@ const AuthenticatedSlaContractsIndexRoute =
     path: '/sla-contracts/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedSettlementsIndexRoute =
+  AuthenticatedSettlementsIndexRouteImport.update({
+    id: '/settlements/',
+    path: '/settlements/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsIndexRoute =
   AuthenticatedSettingsIndexRouteImport.update({
     id: '/',
@@ -163,6 +180,12 @@ const AuthenticatedProofLabIndexRoute =
   AuthenticatedProofLabIndexRouteImport.update({
     id: '/proof-lab/',
     path: '/proof-lab/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedOracleIndexRoute =
+  AuthenticatedOracleIndexRouteImport.update({
+    id: '/oracle/',
+    path: '/oracle/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedNegotiationIndexRoute =
@@ -183,10 +206,22 @@ const AuthenticatedHelpCenterIndexRoute =
     path: '/help-center/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedGatewayIndexRoute =
+  AuthenticatedGatewayIndexRouteImport.update({
+    id: '/gateway/',
+    path: '/gateway/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDevicesIndexRoute =
   AuthenticatedDevicesIndexRouteImport.update({
     id: '/devices/',
     path: '/devices/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDeploymentsIndexRoute =
+  AuthenticatedDeploymentsIndexRouteImport.update({
+    id: '/deployments/',
+    path: '/deployments/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedChatsIndexRoute = AuthenticatedChatsIndexRouteImport.update({
@@ -194,6 +229,12 @@ const AuthenticatedChatsIndexRoute = AuthenticatedChatsIndexRouteImport.update({
   path: '/chats/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAuditLogIndexRoute =
+  AuthenticatedAuditLogIndexRouteImport.update({
+    id: '/audit-log/',
+    path: '/audit-log/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAppsIndexRoute = AuthenticatedAppsIndexRouteImport.update({
   id: '/apps/',
   path: '/apps/',
@@ -249,6 +290,7 @@ const AuthenticatedErrorsErrorRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/clerk': typeof ClerkAuthenticatedRouteRouteWithChildren
+  '/landing': typeof LandingRoute
   '/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
   '/otp': typeof authOtpRoute
@@ -269,13 +311,18 @@ export interface FileRoutesByFullPath {
   '/clerk/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/apps/': typeof AuthenticatedAppsIndexRoute
+  '/audit-log/': typeof AuthenticatedAuditLogIndexRoute
   '/chats/': typeof AuthenticatedChatsIndexRoute
+  '/deployments/': typeof AuthenticatedDeploymentsIndexRoute
   '/devices/': typeof AuthenticatedDevicesIndexRoute
+  '/gateway/': typeof AuthenticatedGatewayIndexRoute
   '/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/infrastructure/': typeof AuthenticatedInfrastructureIndexRoute
   '/negotiation/': typeof AuthenticatedNegotiationIndexRoute
+  '/oracle/': typeof AuthenticatedOracleIndexRoute
   '/proof-lab/': typeof AuthenticatedProofLabIndexRoute
   '/settings/': typeof AuthenticatedSettingsIndexRoute
+  '/settlements/': typeof AuthenticatedSettlementsIndexRoute
   '/sla-contracts/': typeof AuthenticatedSlaContractsIndexRoute
   '/tasks/': typeof AuthenticatedTasksIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
@@ -284,6 +331,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/clerk': typeof ClerkAuthenticatedRouteRouteWithChildren
+  '/landing': typeof LandingRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/otp': typeof authOtpRoute
   '/sign-in': typeof authSignInRoute
@@ -304,13 +352,18 @@ export interface FileRoutesByTo {
   '/clerk/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/apps': typeof AuthenticatedAppsIndexRoute
+  '/audit-log': typeof AuthenticatedAuditLogIndexRoute
   '/chats': typeof AuthenticatedChatsIndexRoute
+  '/deployments': typeof AuthenticatedDeploymentsIndexRoute
   '/devices': typeof AuthenticatedDevicesIndexRoute
+  '/gateway': typeof AuthenticatedGatewayIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
   '/infrastructure': typeof AuthenticatedInfrastructureIndexRoute
   '/negotiation': typeof AuthenticatedNegotiationIndexRoute
+  '/oracle': typeof AuthenticatedOracleIndexRoute
   '/proof-lab': typeof AuthenticatedProofLabIndexRoute
   '/settings': typeof AuthenticatedSettingsIndexRoute
+  '/settlements': typeof AuthenticatedSettlementsIndexRoute
   '/sla-contracts': typeof AuthenticatedSlaContractsIndexRoute
   '/tasks': typeof AuthenticatedTasksIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
@@ -321,6 +374,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/clerk': typeof ClerkRouteRouteWithChildren
+  '/landing': typeof LandingRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
   '/clerk/(auth)': typeof ClerkauthRouteRouteWithChildren
   '/clerk/_authenticated': typeof ClerkAuthenticatedRouteRouteWithChildren
@@ -344,13 +398,18 @@ export interface FileRoutesById {
   '/clerk/(auth)/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/_authenticated/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
+  '/_authenticated/audit-log/': typeof AuthenticatedAuditLogIndexRoute
   '/_authenticated/chats/': typeof AuthenticatedChatsIndexRoute
+  '/_authenticated/deployments/': typeof AuthenticatedDeploymentsIndexRoute
   '/_authenticated/devices/': typeof AuthenticatedDevicesIndexRoute
+  '/_authenticated/gateway/': typeof AuthenticatedGatewayIndexRoute
   '/_authenticated/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/_authenticated/infrastructure/': typeof AuthenticatedInfrastructureIndexRoute
   '/_authenticated/negotiation/': typeof AuthenticatedNegotiationIndexRoute
+  '/_authenticated/oracle/': typeof AuthenticatedOracleIndexRoute
   '/_authenticated/proof-lab/': typeof AuthenticatedProofLabIndexRoute
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
+  '/_authenticated/settlements/': typeof AuthenticatedSettlementsIndexRoute
   '/_authenticated/sla-contracts/': typeof AuthenticatedSlaContractsIndexRoute
   '/_authenticated/tasks/': typeof AuthenticatedTasksIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
@@ -362,6 +421,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/clerk'
+    | '/landing'
     | '/settings'
     | '/forgot-password'
     | '/otp'
@@ -382,13 +442,18 @@ export interface FileRouteTypes {
     | '/clerk/sign-up'
     | '/clerk/user-management'
     | '/apps/'
+    | '/audit-log/'
     | '/chats/'
+    | '/deployments/'
     | '/devices/'
+    | '/gateway/'
     | '/help-center/'
     | '/infrastructure/'
     | '/negotiation/'
+    | '/oracle/'
     | '/proof-lab/'
     | '/settings/'
+    | '/settlements/'
     | '/sla-contracts/'
     | '/tasks/'
     | '/users/'
@@ -397,6 +462,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/clerk'
+    | '/landing'
     | '/forgot-password'
     | '/otp'
     | '/sign-in'
@@ -417,13 +483,18 @@ export interface FileRouteTypes {
     | '/clerk/sign-up'
     | '/clerk/user-management'
     | '/apps'
+    | '/audit-log'
     | '/chats'
+    | '/deployments'
     | '/devices'
+    | '/gateway'
     | '/help-center'
     | '/infrastructure'
     | '/negotiation'
+    | '/oracle'
     | '/proof-lab'
     | '/settings'
+    | '/settlements'
     | '/sla-contracts'
     | '/tasks'
     | '/users'
@@ -433,6 +504,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_authenticated'
     | '/clerk'
+    | '/landing'
     | '/_authenticated/settings'
     | '/clerk/(auth)'
     | '/clerk/_authenticated'
@@ -456,13 +528,18 @@ export interface FileRouteTypes {
     | '/clerk/(auth)/sign-up'
     | '/clerk/_authenticated/user-management'
     | '/_authenticated/apps/'
+    | '/_authenticated/audit-log/'
     | '/_authenticated/chats/'
+    | '/_authenticated/deployments/'
     | '/_authenticated/devices/'
+    | '/_authenticated/gateway/'
     | '/_authenticated/help-center/'
     | '/_authenticated/infrastructure/'
     | '/_authenticated/negotiation/'
+    | '/_authenticated/oracle/'
     | '/_authenticated/proof-lab/'
     | '/_authenticated/settings/'
+    | '/_authenticated/settlements/'
     | '/_authenticated/sla-contracts/'
     | '/_authenticated/tasks/'
     | '/_authenticated/users/'
@@ -473,6 +550,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ClerkRouteRoute: typeof ClerkRouteRouteWithChildren
+  LandingRoute: typeof LandingRoute
   authForgotPasswordRoute: typeof authForgotPasswordRoute
   authOtpRoute: typeof authOtpRoute
   authSignInRoute: typeof authSignInRoute
@@ -487,6 +565,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/clerk': {
       id: '/clerk'
       path: '/clerk'
@@ -634,6 +719,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSlaContractsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/settlements/': {
+      id: '/_authenticated/settlements/'
+      path: '/settlements'
+      fullPath: '/settlements/'
+      preLoaderRoute: typeof AuthenticatedSettlementsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings/': {
       id: '/_authenticated/settings/'
       path: '/'
@@ -646,6 +738,13 @@ declare module '@tanstack/react-router' {
       path: '/proof-lab'
       fullPath: '/proof-lab/'
       preLoaderRoute: typeof AuthenticatedProofLabIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/oracle/': {
+      id: '/_authenticated/oracle/'
+      path: '/oracle'
+      fullPath: '/oracle/'
+      preLoaderRoute: typeof AuthenticatedOracleIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/negotiation/': {
@@ -669,6 +768,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHelpCenterIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/gateway/': {
+      id: '/_authenticated/gateway/'
+      path: '/gateway'
+      fullPath: '/gateway/'
+      preLoaderRoute: typeof AuthenticatedGatewayIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/devices/': {
       id: '/_authenticated/devices/'
       path: '/devices'
@@ -676,11 +782,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDevicesIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/deployments/': {
+      id: '/_authenticated/deployments/'
+      path: '/deployments'
+      fullPath: '/deployments/'
+      preLoaderRoute: typeof AuthenticatedDeploymentsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/chats/': {
       id: '/_authenticated/chats/'
       path: '/chats'
       fullPath: '/chats/'
       preLoaderRoute: typeof AuthenticatedChatsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/audit-log/': {
+      id: '/_authenticated/audit-log/'
+      path: '/audit-log'
+      fullPath: '/audit-log/'
+      preLoaderRoute: typeof AuthenticatedAuditLogIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/apps/': {
@@ -777,12 +897,17 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedErrorsErrorRoute: typeof AuthenticatedErrorsErrorRoute
   AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
+  AuthenticatedAuditLogIndexRoute: typeof AuthenticatedAuditLogIndexRoute
   AuthenticatedChatsIndexRoute: typeof AuthenticatedChatsIndexRoute
+  AuthenticatedDeploymentsIndexRoute: typeof AuthenticatedDeploymentsIndexRoute
   AuthenticatedDevicesIndexRoute: typeof AuthenticatedDevicesIndexRoute
+  AuthenticatedGatewayIndexRoute: typeof AuthenticatedGatewayIndexRoute
   AuthenticatedHelpCenterIndexRoute: typeof AuthenticatedHelpCenterIndexRoute
   AuthenticatedInfrastructureIndexRoute: typeof AuthenticatedInfrastructureIndexRoute
   AuthenticatedNegotiationIndexRoute: typeof AuthenticatedNegotiationIndexRoute
+  AuthenticatedOracleIndexRoute: typeof AuthenticatedOracleIndexRoute
   AuthenticatedProofLabIndexRoute: typeof AuthenticatedProofLabIndexRoute
+  AuthenticatedSettlementsIndexRoute: typeof AuthenticatedSettlementsIndexRoute
   AuthenticatedSlaContractsIndexRoute: typeof AuthenticatedSlaContractsIndexRoute
   AuthenticatedTasksIndexRoute: typeof AuthenticatedTasksIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
@@ -795,12 +920,17 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedErrorsErrorRoute: AuthenticatedErrorsErrorRoute,
   AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
+  AuthenticatedAuditLogIndexRoute: AuthenticatedAuditLogIndexRoute,
   AuthenticatedChatsIndexRoute: AuthenticatedChatsIndexRoute,
+  AuthenticatedDeploymentsIndexRoute: AuthenticatedDeploymentsIndexRoute,
   AuthenticatedDevicesIndexRoute: AuthenticatedDevicesIndexRoute,
+  AuthenticatedGatewayIndexRoute: AuthenticatedGatewayIndexRoute,
   AuthenticatedHelpCenterIndexRoute: AuthenticatedHelpCenterIndexRoute,
   AuthenticatedInfrastructureIndexRoute: AuthenticatedInfrastructureIndexRoute,
   AuthenticatedNegotiationIndexRoute: AuthenticatedNegotiationIndexRoute,
+  AuthenticatedOracleIndexRoute: AuthenticatedOracleIndexRoute,
   AuthenticatedProofLabIndexRoute: AuthenticatedProofLabIndexRoute,
+  AuthenticatedSettlementsIndexRoute: AuthenticatedSettlementsIndexRoute,
   AuthenticatedSlaContractsIndexRoute: AuthenticatedSlaContractsIndexRoute,
   AuthenticatedTasksIndexRoute: AuthenticatedTasksIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
@@ -857,6 +987,7 @@ const ClerkRouteRouteWithChildren = ClerkRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ClerkRouteRoute: ClerkRouteRouteWithChildren,
+  LandingRoute: LandingRoute,
   authForgotPasswordRoute: authForgotPasswordRoute,
   authOtpRoute: authOtpRoute,
   authSignInRoute: authSignInRoute,

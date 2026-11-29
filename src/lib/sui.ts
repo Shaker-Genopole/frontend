@@ -1,5 +1,6 @@
 import { createDAppKit } from '@mysten/dapp-kit-react'
 import { SuiGrpcClient } from '@mysten/sui/grpc'
+import { LIVE_API } from './api'
 
 type Network = 'testnet' | 'devnet' | 'mainnet' | 'localnet'
 
@@ -29,7 +30,10 @@ export const dAppKit = createDAppKit({
   createClient: (network) =>
     new SuiGrpcClient({ network, baseUrl: FULLNODES[network as Network] }),
   // A throwaway in-browser wallet for local development only.
-  enableBurnerWallet: import.meta.env.DEV,
+  enableBurnerWallet: LIVE_API && import.meta.env.DEV,
+  autoConnect: LIVE_API,
+  slushWalletConfig: LIVE_API ? undefined : null,
+  storage: LIVE_API ? undefined : null,
 })
 
 declare module '@mysten/dapp-kit-react' {

@@ -53,6 +53,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { PageShell } from '@/components/page-shell'
+import { DemoWallet } from '@/features/demo/workspace'
 import {
   acceptTx,
   execute,
@@ -105,6 +106,10 @@ function errorText(err: unknown) {
 }
 
 export function WalletPage() {
+  return LIVE_API ? <LiveWalletPage /> : <DemoWallet />
+}
+
+function LiveWalletPage() {
   const account = useCurrentAccount()
   const wallet = useCurrentWallet()
   const { account: me, refetch } = useSession()
